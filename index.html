@@ -884,7 +884,7 @@ function updatePlayer(dt){
     return;
   }
   // driving
-  const turn=(keys.KeyA||keys.ArrowLeft?-1:0)+(keys.KeyD||keys.ArrowRight?1:0);
+  const turn=(keys.KeyA||keys.ArrowLeft?1:0)+(keys.KeyD||keys.ArrowRight?-1:0);
   const thr=(keys.KeyW||keys.ArrowUp?1:0)+(keys.KeyS||keys.ArrowDown?-1:0);
   player.h+=turn*2.4*dt;
   const fx=Math.sin(player.h), fz=Math.cos(player.h);
