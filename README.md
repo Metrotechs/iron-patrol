@@ -1,6 +1,6 @@
 # 🪖 IRON PATROL
 
-Top-down armor combat — a single-file 3D tank game built with **WebGL + three.js**.
+Top-down armor combat — a 3D tank game built with **WebGL + three.js**.
 
 **▶ Play in your browser:** https://metrotechs.github.io/iron-patrol/
 
@@ -22,26 +22,49 @@ Top-down armor combat — a single-file 3D tank game built with **WebGL + three.
 - Shoot the **red barrels** — explosions chain-react (including yours)
 - Wrecks drop pickups: armor repair and score bonuses
 - destructible... cover: walls, buildings, rocks
+- **Every wave cleared bolts new firepower onto your tank** — twin cannons, coax MG, heavy shells, tank-mounted mortars and an endless ladder of AP rounds, so your growth keeps pace with the rising difficulty
 - Fully synthesized audio (WebAudio) — no asset files, just code
+
+## Project structure
+
+```
+index.html      page shell + script loading order
+style.css       HUD / menu styling
+lib/
+  three.min.js  three.js r149 (local copy + CDN fallback)
+js/
+  utils.js      math + cleanup helpers
+  config.js     world constants, game state, entity lists
+  audio.js      WebAudio synth SFX + engine sound
+  scene.js      renderer, camera, lights
+  textures.js   procedural canvas textures
+  world.js      ground, walls, buildings, rocks, barrels
+  tanks.js      tank model factory (player/enemy/heavy)
+  player.js     player state, spawn, movement + firing
+  enemies.js    enemy spawning + chase/strafe AI
+  physics.js    collision + line-of-sight helpers
+  particles.js  sprite particles, flashes, blast lights
+  bullets.js    projectiles, explosions, damage handling
+  pickups.js    repair / score pickups
+  input.js      keyboard + mouse aim
+  waves.js      wave pacing + level-up flow
+  armory.js     level-up weaponry ladder + loadout visuals
+  hud.js        HUD, minimap, announcements
+  flow.js       menu, pause, game over
+  main.js       boot + main loop
+```
 
 ## Run it locally
 
-The entire game is one self-contained HTML file (three.js is inlined — works offline):
-
 ```bash
-# just open it
-start index.html        # Windows
-open index.html         # macOS
-xdg-open index.html     # Linux
-
-# or serve it
+# serve the folder (opening index.html directly also works)
 python -m http.server 8000
 # → http://localhost:8000
 ```
 
 ## Tech
 
-- three.js r149 (inlined), WebGL
+- three.js r149 (vendored in `lib/`, CDN fallback), WebGL
 - Zero build step, zero external dependencies, zero asset files
 - Procedural tank models, particles, WebAudio synth SFX, canvas HUD + minimap
 
