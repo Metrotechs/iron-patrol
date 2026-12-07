@@ -45,6 +45,11 @@ python -m http.server 8000
 - Zero build step, zero external dependencies, zero asset files
 - Procedural tank models, particles, WebAudio synth SFX, canvas HUD + minimap
 
+## Built With
+
+This game was built using **Qwen4-35b-a3b** `Q4_K_XL` (Extra High reasoning)
+with a **Q8_0 Engram Table**, **128k context**, and **f16 KV Cache DType**.
+
 ## License
 
 MIT — see [LICENSE](LICENSE)
