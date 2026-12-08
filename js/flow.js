@@ -52,6 +52,7 @@ function startGame(){
   state.wave=0; state.shake=0;
   state.waveClearTimer=0;
   state.spawnQueue=0;
+  state.dying=0;
   announce('DEPLOYING','wave 1 incoming');
   musicStop(); musicStart();   // amps up for a fresh run
   startWaveAfterDelay();
@@ -61,11 +62,16 @@ function startWaveAfterDelay(){ waveDelayT=1.6; }
 
 function gameOver(){
   state.mode='over';
-  musicStop();                 // music cuts out with the tank
-  el.cross.style.display='none';
-  document.getElementById('finalScore').textContent=state.score;
-  document.getElementById('finalWave').textContent=state.wave;
-  document.getElementById('finalKills').textContent=state.kills;
+  state.dying=0;
+  try{ musicStop(); }catch(e){}   // music cuts out with the tank
+  try{
+    el.cross.style.display='none';
+    document.getElementById('finalScore').textContent=state.score;
+    document.getElementById('finalWave').textContent=state.wave;
+    document.getElementById('finalKills').textContent=state.kills;
+  }catch(e){}
+  // the finally-style guarantee: the REDEPLOY screen shows even if
+  // anything above failed, so the game can never soft-lock on death
   document.getElementById('over').classList.add('show');
 }
 

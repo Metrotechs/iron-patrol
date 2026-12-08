@@ -157,7 +157,9 @@ function damagePlayer(dmg){
     burst(player.pos.x,player.pos.z,16,0x3a3d42,5,1.4,'smoke',2);
     player.mesh.visible=false;
     AU.engineGain&& (AU.engineGain.gain.linearRampToValueAtTime(0.0001,AU.ctx.currentTime+0.4));
-    setTimeout(()=>{ if(!player.alive) gameOver(); },1200);
+    // game over is driven by the render loop (see main.js) — reliable
+    // even if the tab throttles timers or the player pauses mid-death
+    state.dying=1.2;
   }
 }
 

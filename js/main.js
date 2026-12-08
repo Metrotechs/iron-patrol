@@ -17,6 +17,12 @@ function frame(){
     updateBullets(dt);
     updatePickups(dt);
     updateWaves(dt);
+    // death -> game-over, driven from the loop so the REDEPLOY screen
+    // always appears (a stray setTimeout could be throttled or skipped)
+    if(!player.alive && state.dying>0){
+      state.dying-=dt;
+      if(state.dying<=0 && !player.alive) gameOver();
+    }
   }
   updateParticles(dt);
 

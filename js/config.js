@@ -17,7 +17,8 @@ const state = {
   shake: 0,
   time: 0,
   loadout: [],                 // weapon systems unlocked (level-up firepower)
-  apTier: 0                    // endless AP-round tiers past the armory ladder
+  apTier: 0,                   // endless AP-round tiers past the armory ladder
+  dying: 0                     // countdown once the tank is destroyed -> game over
 };
 
 const obstacles = [];   // { kind, x, z, hw, hd, h, mesh, block, barrel, alive }
