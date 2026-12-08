@@ -24,6 +24,7 @@ Top-down armor combat — a 3D tank game built with **WebGL + three.js**.
 - destructible... cover: walls, buildings, rocks
 - **Every wave cleared bolts new firepower onto your tank** — twin cannons, coax MG, heavy shells, tank-mounted mortars and an endless ladder of AP rounds, so your growth keeps pace with the rising difficulty
 - Fully synthesized audio (WebAudio) — no asset files, just code
+- **Procedural heavy-metal soundtrack** — distorted power-chord guitars, galloping double kick, bass and crash cymbals, all synthesized live in WebAudio. The riff cycles verse → climb → chorus, and the band **speeds up (138→174 BPM) and adds layers** (extra hi-hats from wave 4, lead runs from wave 6) as your wave count climbs
 
 ## Project structure
 
@@ -36,6 +37,7 @@ js/
   utils.js      math + cleanup helpers
   config.js     world constants, game state, entity lists
   audio.js      WebAudio synth SFX + engine sound
+  music.js      procedural heavy-metal soundtrack (synthesized, no audio files)
   scene.js      renderer, camera, lights
   textures.js   procedural canvas textures
   world.js      ground, walls, buildings, rocks, barrels

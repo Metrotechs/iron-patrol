@@ -7,6 +7,13 @@ function togglePause(){
   state.paused=!state.paused;
   el.paused.style.display=state.paused?'block':'none';
   if(AU.engineGain&&state.paused) AU.engineGain.gain.value=0;
+  // duck the music bus while paused, restore on resume
+  if(MUS.bus&&AU.ctx){
+    const t=AU.ctx.currentTime;
+    MUS.bus.gain.cancelScheduledValues(t);
+    MUS.bus.gain.setValueAtTime(MUS.bus.gain.value,t);
+    MUS.bus.gain.linearRampToValueAtTime(state.paused?0:0.30,t+0.15);
+  }
 }
 function toggleMute(){
   AU.muted=!AU.muted;
@@ -46,6 +53,7 @@ function startGame(){
   state.waveClearTimer=0;
   state.spawnQueue=0;
   announce('DEPLOYING','wave 1 incoming');
+  musicStop(); musicStart();   // amps up for a fresh run
   startWaveAfterDelay();
 }
 let waveDelayT=0;
@@ -53,6 +61,7 @@ function startWaveAfterDelay(){ waveDelayT=1.6; }
 
 function gameOver(){
   state.mode='over';
+  musicStop();                 // music cuts out with the tank
   el.cross.style.display='none';
   document.getElementById('finalScore').textContent=state.score;
   document.getElementById('finalWave').textContent=state.wave;
